@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Kick Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Kick Tracker">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app"></main>
+  <nav>
+    <button data-go="today"><span>🥋</span>Hoy</button>
+    <button data-go="progress"><span>📈</span>Progreso</button>
+    <button data-go="reaction"><span>⚡</span>Reacción</button>
+    <button data-go="library"><span>📚</span>Ejercicios</button>
+    <button data-go="profile"><span>👤</span>Perfil</button>
+  </nav>
+  <div id="overlay" class="overlay"></div>
+  <div id="dialog" class="dialog"></div>
+  <div id="toast" class="toast"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
