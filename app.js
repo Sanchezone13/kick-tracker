@@ -148,7 +148,9 @@ const Sync = {
 // ---------- Utilidades ----------
 const $ = (sel, el = document) => el.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-const today = () => new Date().toISOString().slice(0, 10);
+// Fecha local del teléfono (no UTC: en México, de noche UTC ya es el día siguiente)
+const ymd = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+const today = () => ymd(new Date());
 const daysBetween = (a, b) => Math.floor((new Date(b) - new Date(a)) / 86400000);
 const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' });
 const fmtShort = (d) => new Date(d + 'T12:00:00').toLocaleDateString('es', { day: 'numeric', month: 'short' });
@@ -206,7 +208,7 @@ async function keepAwake(on) {
 }
 
 // ---------- Programa ----------
-function addDays(d, n) { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); }
+function addDays(d, n) { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return ymd(x); }
 // Lunes de la semana de una fecha
 function mondayOf(d) { const x = new Date(d + 'T12:00:00'); return addDays(d, -((x.getDay() + 6) % 7)); }
 const weekdayOf = (d) => new Date(d + 'T12:00:00').getDay();
@@ -555,6 +557,7 @@ function viewToday() {
     </div>
     <span class="chip">${esc(GOAL_LABEL[p.goal] || p.goal)}</span>
   </header>
+  ${todayCard(sched, marks, flexDone, flex)}
 
   <div class="card phase">
     <div class="phase-bar">${PHASES.map((ph) => ph.weeks.map((w) => `<i class="${w === week ? 'now' : w < week ? 'past' : ''} ${LIGHT_WEEKS.includes(w) ? 'light' : ''}" title="Semana ${w}"></i>`).join('')).join('')}</div>
@@ -639,6 +642,53 @@ function viewToday() {
     ${lastSessions.map((h) => `<div class="row"><span>${esc(h.name)}</span><span class="muted small">${fmtDate(h.date)} · RPE ${h.rpe}</span></div>`).join('')}
   </div>` : ''}`;
 }
+// Lo que toca hoy según el calendario del teléfono
+function todayCard(sched, marks, flexDone, flex) {
+  const t = today(), wd = weekdayOf(t), tpos = WEEK_ORDER.indexOf(wd);
+  const si = sched.sessions.findIndex((x) => x.day === wd);
+  const dojo = sched.dojo.has(wd), fToday = sched.flex.has(wd);
+  const doneToday = state.history.filter((h) => h.date === t);
+  const fDoneToday = doneToday.some((h) => h.key && h.key[0] === 'F');
+  // F que ya deberían ir hechas hasta hoy (incluido)
+  const fDueByToday = WEEK_ORDER.filter((d, i) => i <= tpos && sched.flex.has(d)).length;
+  const fPending = flexDone < fDueByToday && !fDoneToday;
+  const day = WEEKDAYS_LONG[wd].charAt(0).toUpperCase() + WEEKDAYS_LONG[wd].slice(1);
+  const rows = [];
+  if (dojo) rows.push(`<div class="td-row"><span class="td-ico">🥋</span><div><b>Dojo</b><div class="muted small">Registra la clase abajo para contar la carga de la semana.</div></div></div>`);
+  if (si >= 0) {
+    const k = sched.sessions[si].key, s = sessionFor(k);
+    rows.push(marks[si]
+      ? `<div class="td-row done"><span class="badge">${k}</span><div><b>${esc(s.name)}</b><div class="ok small">✓ ${doneToday.some((h) => h.key === k) ? 'Hecha hoy' : 'Ya la hiciste esta semana'}</div></div></div>`
+      : `<div class="td-row"><span class="badge">${k}</span><div><b>${esc(s.name)}</b><div class="muted small">${s.exercises.length} ejercicios · ~${estimateMinutes(s.exercises)} min${dojo && k === 'B' ? ' · hazla antes de la clase, con energía' : ''}</div></div><button class="btn primary" data-action="start" data-key="${k}">Empezar</button></div>`);
+  }
+  if (fToday || fDoneToday) {
+    rows.push(fDoneToday
+      ? `<div class="td-row done"><span class="badge f">F</span><div><b>Flexibilidad</b><div class="ok small">✓ Hecha hoy</div></div></div>`
+      : `<div class="td-row"><span class="badge f">F</span><div><b>${esc(flex.name)}</b><div class="muted small">~${estimateMinutes(flex.exercises)} min · ${dojo ? 'después del dojo' : si >= 0 ? 'después de la sesión' : 'cuando quieras'}</div></div><button class="btn ${si >= 0 && !marks[si] ? '' : 'primary'}" data-action="startFlex">Empezar</button></div>`);
+  }
+  // Día sin sesión: ofrece recuperar una pendiente de días anteriores
+  if (si < 0) {
+    const late = sched.sessions.map((x, i) => ({ ...x, i })).filter((x) => WEEK_ORDER.indexOf(x.day) < tpos && !marks[x.i]);
+    if (late.length) {
+      const x = late[0], s = sessionFor(x.key);
+      rows.push(`<div class="td-row"><span class="badge">${x.key}</span><div><b>Pendiente del ${esc(WEEKDAYS_LONG[x.day])}</b><div class="muted small">${esc(s.name)} · ~${estimateMinutes(s.exercises)} min. Si te sientes bien, puedes recuperarla hoy.</div></div><button class="btn" data-action="start" data-key="${x.key}">Hacerla</button></div>`);
+    } else if (!dojo && !fToday && !fPending) {
+      rows.push(`<div class="td-row"><span class="td-ico">😌</span><div><b>Descanso</b><div class="muted small">Hoy toca recuperar. Si quieres moverte: la rutina articular o una caminata.</div></div></div>`);
+    }
+  }
+  if (!fToday && fPending && si < 0) rows.push(`<div class="td-row"><span class="badge f">F</span><div><b>F pendiente</b><div class="muted small">${esc(flex.name)} · ~${estimateMinutes(flex.exercises)} min</div></div><button class="btn" data-action="startFlex">Empezar</button></div>`);
+  return `<div class="card today-card"><div class="muted small">Hoy · ${esc(day)} ${esc(fmtDate(t))}</div>${rows.join('')}</div>`;
+}
+// Si la app queda abierta y cambia el día (o vuelves a ella al día siguiente), se actualiza sola
+let shownDay = today();
+function refreshIfNewDay() {
+  if (today() === shownDay) return;
+  shownDay = today();
+  if (state.profile && view === 'today' && !session) render();
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refreshIfNewDay(); });
+setInterval(refreshIfNewDay, 60000);
+
 // Calendario de la semana (lunes → domingo) con lo que toca cada día
 function weekStrip(marks, flexDone) {
   const sched = weekSchedule();
@@ -892,11 +942,31 @@ function viewTechnique() {
 
 // ----- Biblioteca -----
 let libFilter = 'all';
-function videoButtons(ex) {
-  if (!ex.videos || !ex.videos.length) return '';
-  const have = ex.videos.filter((k) => safeUrl(state.videos[k]));
-  if (!have.length) return '<p class="small muted">Tiene video en el programa de flexibilidad: cárgalos en Perfil → Videos.</p>';
-  return `<div class="btns">${have.map((k) => `<a class="btn small" href="${esc(safeUrl(state.videos[k]))}" target="_blank" rel="noopener">▶ ${esc(VIDEO_LABELS[k] || 'Video')}</a>`).join('')}</div>`;
+// Vuelve a dibujar y deja abierto el ejercicio donde se editó el video
+function keepOpen(id) {
+  render();
+  const inp = document.getElementById('exv_' + id);
+  if (!inp) return;
+  for (let d = inp.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+  const box = inp.closest('details.vid-edit'); if (box) box.open = false;
+  (inp.closest('details.ex') || inp).scrollIntoView({ block: 'nearest' });
+}
+// Videos: los del programa de flexibilidad (Perfil → Videos), tu propio enlace por ejercicio y búsqueda en YouTube
+const ytQuery = (ex) => ex.yt || ex.name.replace(/[()"“”→]/g, ' ').replace(/\s+/g, ' ').trim();
+function videoButtons(ex, id) {
+  const prog = (ex.videos || []).filter((k) => safeUrl(state.videos[k]));
+  const own = id ? safeUrl(state.videos['ex:' + id]) : null;
+  const btns = [
+    ...prog.map((k) => `<a class="btn small" href="${esc(safeUrl(state.videos[k]))}" target="_blank" rel="noopener">▶ ${esc(VIDEO_LABELS[k] || 'Video')}</a>`),
+    own ? `<a class="btn small" href="${esc(own)}" target="_blank" rel="noopener">▶ Mi video</a>` : '',
+    `<a class="btn small ghost-yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ytQuery(ex))}" target="_blank" rel="noopener">🔎 Buscar en YouTube</a>`,
+  ].filter(Boolean);
+  const hint = ex.videos && ex.videos.length && !prog.length ? '<p class="small muted">Tiene video del programa de flexibilidad: cárgalos en Perfil → Videos.</p>' : '';
+  const edit = id ? `<details class="vid-edit"><summary class="small">${own ? 'Cambiar mi video' : '＋ Agregar mi video'}</summary>
+    <p class="small muted">Pega un enlace (YouTube, Drive, Instagram…) del video que te sirva para este ejercicio.</p>
+    <input type="url" id="exv_${id}" inputmode="url" placeholder="https://…" value="${esc(own || '')}">
+    <div class="btns"><button class="btn small primary" data-action="exVidSave" data-id="${id}">Guardar</button>${own ? `<button class="btn small danger" data-action="exVidDel" data-id="${id}">Quitar</button>` : ''}</div></details>` : '';
+  return `${hint}<div class="btns">${btns.join('')}</div>${edit}`;
 }
 function maxedNote(id) {
   const L = lvl(id), ex = EXERCISES[id];
@@ -919,13 +989,13 @@ function viewLibrary() {
       <details class="card ex">
         <summary>
           <span class="dot" style="background:${PILLARS[ex.pillar].color}"></span>
-          <span class="ex-name">${esc(ex.name)}${ex.videos ? ' <small class="muted">▶</small>' : ''}</span>
+          <span class="ex-name">${esc(ex.name)}${(ex.videos || []).some((k) => safeUrl(state.videos[k])) || safeUrl(state.videos['ex:' + id]) ? ' <small class="muted">▶</small>' : ''}</span>
           <span class="lvl">Nv ${L.level}${L.variant ? ' · V' + (L.variant + 1) : ''}</span>
         </summary>
         <p>${esc(ex.how)}</p>
         <p class="small"><b>Músculos:</b> ${esc(ex.muscles)}</p>
         <p class="small"><b>Dosis actual:</b> ${doseText(id)} · descanso ${ex.rest} s${ex.load ? ' · con carga' : ''}</p>
-        ${videoButtons(ex)}
+        ${videoButtons(ex, id)}
         ${maxedNote(id)}
         <div class="levels">${ex.levels.map((l, i) => `<span class="${i + 1 === L.level ? 'cur' : ''}">${i + 1}: ${l[0]}×${ex.unit === 'pyr' ? '1→' + l[1] : l[1]}${ex.unit === 's' ? 's' : ''}</span>`).join('')}</div>
         <div class="row"><span class="small muted">Ajuste manual</span>
@@ -1211,7 +1281,7 @@ function viewSession() {
     <div class="center">${center}</div>
     ${ex.countable ? `<label class="small">Patadas contadas (mejor serie)<input type="number" id="countIn" value="${esc(it.count)}" inputmode="numeric"></label>` : ''}
     ${lvl(it.id).maxed ? `<p class="small">🏆 Dominas el nivel 5 de este ejercicio. Siguiente paso: ${esc(ex.next || NEXT_DEFAULT)}</p>` : ''}
-    <details class="card"><summary>Cómo se hace${ex.videos ? ' · video' : ''}</summary><p>${esc(ex.how)}</p><p class="small muted">${esc(ex.muscles)}</p>${videoButtons(ex)}</details>
+    <details class="card"><summary>Cómo se hace · video</summary><p>${esc(ex.how)}</p><p class="small muted">${esc(ex.muscles)}</p>${videoButtons(ex, it.id)}</details>
     ${s.phase === 'rate' ? '' : `<div class="btns">
       <button class="btn" data-action="prevEx" ${s.idx === 0 ? 'disabled' : ''}>← Anterior</button>
       <button class="btn warn" data-action="failEx">No pude completarlo</button>
@@ -1343,8 +1413,15 @@ document.addEventListener('click', (e) => {
       break;
     }
     case 'videoClear':
-      ask('¿Quitar todos los enlaces de video?', 'Quitar').then((ok) => { if (ok) { state.videos = {}; save(); render(); } });
+      ask('¿Quitar los enlaces del programa de flexibilidad? Tus videos propios por ejercicio se mantienen.', 'Quitar').then((ok) => { if (ok) { Object.keys(state.videos).forEach((k) => { if (!k.startsWith('ex:')) delete state.videos[k]; }); save(); render(); } });
       break;
+    case 'exVidSave': {
+      const id = a.dataset.id, inp = document.getElementById('exv_' + id);
+      const u = safeUrl(inp && inp.value.trim());
+      if (!u) { toast('Pega un enlace que empiece con https://'); break; }
+      state.videos['ex:' + id] = u; save(); toast('Video guardado'); keepOpen(id); break;
+    }
+    case 'exVidDel': delete state.videos['ex:' + a.dataset.id]; save(); toast('Video quitado'); keepOpen(a.dataset.id); break;
     case 'restart':
       ask('¿Reiniciar el ciclo de 12 semanas desde hoy? Tus niveles y tu historial se mantienen.', 'Reiniciar').then((ok) => { if (ok) { state.profile.startDate = today(); state.lightWeek = null; save(); toast('Ciclo reiniciado'); render(); } });
       break;

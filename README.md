@@ -5,6 +5,8 @@ App web (PWA) de entrenamiento de pateo: patada a la cara (jodan) como parte del
 ## Funciones
 - **Evaluación (baseline + re-tests)**: ángulo de split, altura de mawashi frente a tu meta jodan (≈ 88 % de tu estatura), holds, fuerza, prevención, CMJ por tiempo de vuelo, FSKT-10, FSKT-mult con índice de fatiga y reacción de elección. Cronómetro de tests incluido. Los cambios dentro del margen de error se marcan con "≈".
 - **Plan de 12 semanas** (Base → Potencia → Específica → Descarga) con semanas ligeras en la 4, la 8 y la 12, y pliometría que progresa semana a semana.
+- **Hoy**: según la fecha del teléfono, muestra lo que toca ese día (sesión, F, dojo o descanso) y ofrece recuperar una sesión pendiente en un día libre.
+- **Videos para todos los ejercicios**: los del programa de flexibilidad, tu propio enlace por ejercicio y búsqueda directa en YouTube.
 - **Tú eliges los días** (mínimo 3) y los días de dojo; la app reparte las sesiones respetando el descanso entre sesiones de potencia y muestra el calendario de la semana.
 - **Sesiones** A (jodan), B (potencia), C (flexibilidad activa + prevención), D (kickboxing) y **F** (flexibilidad del programa de 12 semanas, recortado a la dosis útil).
 - **Reproductor guiado** con temporizadores, descansos, lados, pirámides, pitidos, pantalla encendida y videos por ejercicio.

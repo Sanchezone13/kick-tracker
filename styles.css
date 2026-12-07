@@ -214,3 +214,13 @@ body.gate nav { display: none; }
 /* Zoom fijo: sin zoom por doble toque; en iPhone, letra de 16px en los campos para que no acerque la vista al tocarlos */
 html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 input, select, textarea { font-size: 16px !important; }
+/* Tarjeta "Hoy" */
+.today-card { border-color: var(--accent); }
+.td-row { display: flex; align-items: center; gap: 10px; padding: 10px 0 2px; }
+.td-row > div { flex: 1; min-width: 0; }
+.td-row.done { opacity: .65; }
+.td-ico { width: 32px; text-align: center; font-size: 1.3rem; }
+/* Videos por ejercicio */
+.vid-edit { margin-top: 8px; }
+.vid-edit input { margin: 6px 0; }
+.ghost-yt { background: transparent; }
