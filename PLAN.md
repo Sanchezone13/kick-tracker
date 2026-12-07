@@ -76,13 +76,41 @@ El informe completo de la evidencia está fuera del repositorio (`reports/Eviden
 
 Sesiones según los días: 3 = A, B, D · 4 = A, B, C, D · 5 = A, B, C, D, B · 6 = A, B, C, D, A, B.
 
-## 4. Estructura de una sesión A-D (45-60 min)
+## 4. Estructura de una sesión A-D (40-60 min)
 
 1. **Movilidad** (3-4 min): rutina articular, rodilla a la pared, círculos de cadera.
-2. **Calentamiento dinámico** (8-10 min): cuerda, balanceos, aperturas de cadera, patadas progresivas.
+2. **Calentamiento dinámico** (≈6 min; con movilidad, ≈10 min fijos que no crecen con el nivel): cuerda, balanceos, aperturas de cadera, patadas progresivas.
 3. **Bloque principal**: la potencia y la velocidad siempre primero, sin fatiga.
 4. **Fuerza / prevención**.
 5. **Vuelta a la calma** corta (el estiramiento largo va en las sesiones F).
+
+### Duración y tope de volumen
+
+La duración no la elige el usuario: la fija la dosis que da resultados. Cada ejercicio sube de volumen solo hasta la dosis útil; pasado ese punto se progresa en **dificultad** (variante, más carga, más altura, banda más fuerte), no en tiempo.
+
+| Componente | Tope por sesión | Base |
+|---|---|---|
+| Calentamiento + movilidad | ≈10 min fijos | RAMP / FIFA 11+ |
+| Técnica | 3 series por patada | Práctica de calidad sin fatiga |
+| Fuerza pesada | 4 series; luego más peso | Fuerza con pocas series pesadas; entrenamiento concurrente |
+| Pliometría | 4 series por ejercicio (≈60-100 contactos); luego más altura | Metaanálisis en deportes de combate |
+| Patadas con banda | 3 × 6 por pierna; luego banda más fuerte | ECA con resistencia elástica progresiva |
+| Velocidad | 4 series, descanso completo | Se para cuando baja la velocidad |
+| Rounds de saco | 3 × 3 min (un combate) | Demanda real de kickboxing |
+| Ráfagas | 12 × 6 s | ECA de 10 × 6 s |
+| Nórdico / Copenhagen | 3 × 6 / 3 × 25 s | La dosis baja funciona igual (Presland 2018, Cuthbert 2020, Harøy 2019) |
+| Estiramiento pasivo (F) | 3 × 45 s por ejercicio | Meseta ≈10-15 min/semana por grupo (Thomas 2018, Ingram 2025) |
+
+Resultado (estimación de la app, sin contar cambios de ejercicio):
+
+| | A | B | C | D | F |
+|---|---|---|---|---|---|
+| Al empezar | 41-46 min | 41-46 | 38-41 | 36-40 | 16-19 |
+| Todo en nivel máximo | 58-61 | 55-63 | 58-63 | 53-61 | 25-31 |
+| Semanas ligeras (4, 8) | 28-31 | 31-33 | 26 | 27 | 9-11 |
+| Descarga (12) | 19 | 18 | 16 | 18 | 9-11 |
+
+Estiramiento semanal con 3 sesiones F (nivel máximo, por lado): aductores ≈13 min, isquios ≈13, flexores de cadera ≈7 (más el dojo).
 
 ## 5. Progresión
 
