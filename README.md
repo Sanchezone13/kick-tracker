@@ -1,15 +1,30 @@
 # Kick Tracker
 
-App web (PWA) de entrenamiento especializado en pateo para karate. El plan de entrenamiento y la evidencia que lo respalda están en [PLAN.md](PLAN.md).
+App web (PWA) de entrenamiento de pateo: patada a la cara (jodan) como parte del arte marcial y patadas funcionales de kickboxing. El plan y la evidencia que lo respalda están en [PLAN.md](PLAN.md).
 
 ## Funciones
-- **Evaluación inicial (baseline)** con 16 métricas: altura de patada relativa a la estatura, splits, kick hold, fuerza, prevención, potencia, velocidad, reacción y resistencia. Fija el nivel de partida de cada pilar. Se re-evalúa cada ~4 semanas y se compara contra el baseline.
-- **Plan de 12 semanas** (Base → Potencia → Específica → Descarga) según objetivo (kumite/kata/general) y días por semana (2-5).
-- **Reproductor de sesión guiado** con temporizadores, descansos, lados izquierdo/derecho, pitidos y pantalla siempre encendida.
-- **Progresión adaptativa**: 5 niveles por ejercicio. Sube tras 2 sesiones completadas con RPE ≤ 7 y baja tras 2 fallos.
-- **Entrenador de reacción** por voz y **test de tiempo de reacción**.
-- **Biblioteca** de 38 ejercicios y **constructor** de entrenamientos propios.
-- Datos guardados en el dispositivo (localStorage). Dentro de claude.ai también se sincronizan con la cuenta de Claude del usuario (capacidad `db`, en la ruta privada `data/users/<id>/`: un documento `core` y un `h-AAAA-MM` por mes de historial). El mismo usuario ve los mismos datos en el celular y en la PC.
+- **Evaluación (baseline + re-tests)**: ángulo de split, altura de mawashi frente a tu meta jodan (≈ 88 % de tu estatura), holds, fuerza, prevención, CMJ por tiempo de vuelo, FSKT-10, FSKT-mult con índice de fatiga y reacción de elección. Cronómetro de tests incluido. Los cambios dentro del margen de error se marcan con "≈".
+- **Plan de 12 semanas** (Base → Potencia → Específica → Descarga) con semanas ligeras en la 4, la 8 y la 12, y pliometría que progresa semana a semana.
+- **Tú eliges los días** (mínimo 3) y los días de dojo; la app reparte las sesiones respetando el descanso entre sesiones de potencia y muestra el calendario de la semana.
+- **Sesiones** A (jodan), B (potencia), C (flexibilidad activa + prevención), D (kickboxing) y **F** (flexibilidad del programa de 12 semanas, recortado a la dosis útil).
+- **Reproductor guiado** con temporizadores, descansos, lados, pirámides, pitidos, pantalla encendida y videos por ejercicio.
+- **Progresión por ejercicio**: tras cada ejercicio, "Fácil / Bien / Al límite". Sube con 2 "Fácil" de las últimas 3; baja con 2 fallos seguidos. Al dominar el nivel 5 propone una variante más difícil.
+- **Carga semanal** (app + dojo) y cumplimiento de las últimas 4 semanas.
+- **Reacción**: señales de voz y visuales (lado iluminado), modo "no patees" y test de reacción de elección.
+- **Autoevaluación técnica por video** con lista de criterios y comparación de dos videos lado a lado.
+- **Referencias publicadas** para comparar tus resultados (solo datos con fuente).
+- **Guía de instalación** (como Peras App): en el navegador del celular muestra los pasos para instalarla en iPhone o Android; en computadora, un código QR para abrirla en el celular. Desde Perfil se puede volver a ver.
+- Biblioteca de 75 ejercicios y constructor de entrenamientos propios.
+- Datos guardados en el dispositivo (localStorage). Dentro de claude.ai también se sincronizan con la cuenta de Claude del usuario (capacidad `db`, ruta privada `data/users/<id>/`: un documento `core` y un `h-AAAA-MM` por mes de historial).
+
+## Videos de ejercicios
+Los enlaces a los videos del programa de flexibilidad no están en el repositorio. Se importan desde **Perfil → Videos de ejercicios** con un archivo JSON:
+
+```json
+{ "videos": { "sideSplit": "https://…", "frog": "https://…" } }
+```
+
+Las claves válidas están en `VIDEO_LABELS` (`data.js`). Solo se aceptan enlaces `https://`.
 
 ## Uso local
 Sin dependencias ni compilación. Abre `index.html`, o sírvelo para activar el modo sin conexión:
@@ -29,6 +44,6 @@ npx serve .
 Instalada así, se abre a pantalla completa y funciona sin internet. Los datos quedan en el iPhone, sin sincronización con la cuenta de Claude (respaldo: Perfil → Copiar datos).
 
 ## Archivos
-- `data.js`: ejercicios, plantillas por fase, métricas y umbrales.
+- `data.js`: ejercicios, plantillas por fase, sesiones F, tests, referencias y criterios técnicos.
 - `app.js`: lógica y vistas.
 - `styles.css`, `index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg`.
