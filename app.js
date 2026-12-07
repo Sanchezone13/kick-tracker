@@ -819,6 +819,10 @@ function viewAssess() {
     <p class="small"><b>Orden fijo:</b> calentamiento completo → flexibilidad → altura de patada → fuerza y prevención → saltos → velocidad → reacción → FSKT-mult al final (es el que más cansa).</p>
     <p class="muted small">Puedes dejar pruebas en blanco: esos pilares usarán tu nivel de experiencia. En la primera evaluación, si puedes, repite cada prueba dos veces otro día: así conoces tu margen de error.</p>
   </div>
+  ${first ? `<div class="card">
+    <p class="small"><b>¿Ahora no puedes?</b> Puedes evaluarte después. Mientras tanto, la app usa niveles de partida según tu experiencia y puedes navegar y entrenar normalmente. Lo encuentras en <b>Hoy</b> y en <b>Progreso</b>.</p>
+    <button type="button" class="btn block" data-action="assessLater">Evaluar después</button>
+  </div>` : ''}
   <form id="assessForm">
     ${Object.entries(groups).map(([p, ms]) => `
       <h3 class="section" style="color:${PILLARS[p].color}">${esc(PILLARS[p].name)}</h3>
@@ -1294,6 +1298,7 @@ document.addEventListener('click', (e) => {
   switch (act) {
     case 'assess': go('assess'); break;
     case 'cancelAssess': go(state.assessments.length ? 'progress' : 'today'); break;
+    case 'assessLater': toast('Puedes hacer la evaluación cuando quieras desde Hoy'); go('today'); break;
     case 'goReactionTest': go('reaction'); break;
     case 'start': { const ss = sessionFor(a.dataset.key); buildSession(a.dataset.key, ss.name, ss.exercises); break; }
     case 'startFlex': { const f = nextFlex(); buildSession(f.key, f.name, f.exercises); break; }
@@ -1489,6 +1494,29 @@ document.addEventListener('change', (e) => {
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+// Zoom fijo (como Peras App): sin pellizcar ni doble toque, y si el sistema aun así acerca la vista, regresa a tamaño normal
+(() => {
+  const block = (e) => e.preventDefault();
+  document.addEventListener('gesturestart', block, { passive: false });   // pellizco en Safari
+  document.addEventListener('gesturechange', block, { passive: false });
+  document.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  const meta = document.querySelector('meta[name=viewport]');
+  const base = meta ? meta.getAttribute('content') : '';
+  const zoomed = () => window.visualViewport && window.visualViewport.scale > 1.01;
+  const reset = () => {
+    if (!meta || !zoomed()) return;
+    // Cambiar la etiqueta viewport y restaurarla obliga al navegador a volver a escala 1
+    meta.setAttribute('content', base.replace('initial-scale=1', 'initial-scale=1.0001'));
+    requestAnimationFrame(() => meta.setAttribute('content', base));
+  };
+  let t;
+  const later = () => { clearTimeout(t); t = setTimeout(reset, 250); };
+  document.addEventListener('touchend', later, { passive: true });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', later);
+  // Al salir de un campo de texto (iPhone a veces acerca la vista al escribir)
+  document.addEventListener('focusout', later);
+})();
 
 // Pide al navegador que no borre los datos locales (importante en iPhone)
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { /* no soportado */ }

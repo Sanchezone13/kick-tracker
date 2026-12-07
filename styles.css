@@ -211,3 +211,6 @@ body.gate nav { display: none; }
 .qr { background: #fff; padding: 12px; border-radius: 14px; display: inline-block; margin: 10px 0; }
 .qr svg { display: block; width: 220px; height: 220px; }
 .install a { color: var(--accent2); word-break: break-all; }
+/* Zoom fijo: sin zoom por doble toque; en iPhone, letra de 16px en los campos para que no acerque la vista al tocarlos */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+input, select, textarea { font-size: 16px !important; }
