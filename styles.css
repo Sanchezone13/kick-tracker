@@ -226,3 +226,11 @@ input, select, textarea { font-size: 16px !important; }
 .ghost-yt { background: transparent; }
 .vault { background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 8px 0; }
 .vault input { margin: 6px 0; }
+/* Guía paso a paso y glosario */
+.guide { background: var(--card2); border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+.guide ol, .guide ul { margin: 4px 0 8px; padding-left: 20px; font-size: .9rem; }
+.guide li { margin-bottom: 4px; }
+.g-err li::marker { color: var(--warn); }
+.glossary dl { margin: 8px 0 0; }
+.glossary dt { font-weight: 700; margin-top: 8px; }
+.glossary dd { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }

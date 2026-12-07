@@ -942,6 +942,23 @@ function viewTechnique() {
 
 // ----- Biblioteca -----
 let libFilter = 'all';
+// Guía paso a paso (guides.js)
+function guideHtml(id) {
+  const g = typeof GUIDES !== 'undefined' && GUIDES[id];
+  if (!g) return '';
+  return `<div class="guide">
+    <b class="small">Paso a paso</b>
+    <ol class="g-steps">${g.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+    ${g.errors && g.errors.length ? `<b class="small">Errores comunes</b><ul class="g-err">${g.errors.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${g.feel ? `<p class="small"><b>Dónde lo debes sentir:</b> ${esc(g.feel)}</p>` : ''}
+    ${g.easier ? `<p class="small"><b>Si es muy difícil:</b> ${esc(g.easier)}</p>` : ''}
+  </div>`;
+}
+function glossaryHtml() {
+  if (typeof GLOSSARY === 'undefined') return '';
+  return `<details class="card glossary"><summary><b>📖 Glosario</b> <span class="muted small">— términos de karate, kickboxing y gimnasio</span></summary>
+    <dl>${GLOSSARY.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl></details>`;
+}
 // Vuelve a dibujar y deja abierto el ejercicio donde se editó el video
 function keepOpen(id) {
   render();
@@ -982,6 +999,7 @@ function viewLibrary() {
     <button class="chip ${libFilter === 'all' ? 'on' : ''}" data-action="filter" data-p="all">Todos</button>
     ${Object.entries(PILLARS).map(([k, p]) => `<button class="chip ${libFilter === k ? 'on' : ''}" data-action="filter" data-p="${k}" style="--c:${p.color}">${esc(p.name)}</button>`).join('')}
   </div>
+  ${glossaryHtml()}
   <div class="list">
     ${ids.map((id) => {
       const ex = EXERCISES[id], L = lvl(id);
@@ -993,6 +1011,7 @@ function viewLibrary() {
           <span class="lvl">Nv ${L.level}${L.variant ? ' · V' + (L.variant + 1) : ''}</span>
         </summary>
         <p>${esc(ex.how)}</p>
+        ${guideHtml(id)}
         <p class="small"><b>Músculos:</b> ${esc(ex.muscles)}</p>
         <p class="small"><b>Dosis actual:</b> ${doseText(id)} · descanso ${ex.rest} s${ex.load ? ' · con carga' : ''}</p>
         ${videoButtons(ex, id)}
@@ -1298,7 +1317,7 @@ function viewSession() {
     <div class="center">${center}</div>
     ${ex.countable ? `<label class="small">Patadas contadas (mejor serie)<input type="number" id="countIn" value="${esc(it.count)}" inputmode="numeric"></label>` : ''}
     ${lvl(it.id).maxed ? `<p class="small">🏆 Dominas el nivel 5 de este ejercicio. Siguiente paso: ${esc(ex.next || NEXT_DEFAULT)}</p>` : ''}
-    <details class="card"><summary>Cómo se hace · video</summary><p>${esc(ex.how)}</p><p class="small muted">${esc(ex.muscles)}</p>${videoButtons(ex, it.id)}</details>
+    <details class="card"><summary>Cómo se hace · video</summary><p>${esc(ex.how)}</p>${guideHtml(it.id)}<p class="small muted">${esc(ex.muscles)}</p>${videoButtons(ex, it.id)}</details>
     ${s.phase === 'rate' ? '' : `<div class="btns">
       <button class="btn" data-action="prevEx" ${s.idx === 0 ? 'disabled' : ''}>← Anterior</button>
       <button class="btn warn" data-action="failEx">No pude completarlo</button>

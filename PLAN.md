@@ -22,7 +22,7 @@ El informe completo de la evidencia está fuera del repositorio (`reports/Eviden
 | La fuerza en rango completo gana rango igual que estirar, incluido el rango activo. | Kick holds, pirámides, cosaca y elevaciones activas para llegar a jodan. | [Afonso 2021](https://doi.org/10.3390/healthcare9040427) |
 | Estático ≥60 s justo antes de esfuerzos explosivos resta ~4,6 %. | Calentamiento dinámico; las sesiones F nunca antes de potencia. | [Behm 2016](https://doi.org/10.1139/apnm-2015-0235) |
 | Estirar no previene lesiones (19 estudios, >9.000 personas). | El estiramiento se justifica por el rango, no por prevención. | [Afonso 2026](https://doi.org/10.1007/s40279-026-02559-5) |
-| Nórdico (−51 % lesiones de isquios) y Copenhagen (−41 % problemas de ingle) en fútbol; equilibrio −35 % esguinces de tobillo. No hay ensayos de prevención en karate. | Bloque de prevención repartido en A y B; equilibrio y aterrizajes. | van Dyk 2019 · Harøy 2019 |
+| Nórdico (−51 % lesiones de isquiotibiales) y Copenhagen (−41 % problemas de ingle) en fútbol; equilibrio −35 % esguinces de tobillo. No hay ensayos de prevención en karate. | Bloque de prevención repartido en A y B; equilibrio y aterrizajes. | van Dyk 2019 · Harøy 2019 |
 | En taekwondo, el tren inferior es el 51-80 % de las lesiones; en karate dominan cabeza y cara (golpes de puño). | La prevención se enfoca en el pie de apoyo, rodilla e ingle. | Lystad (meta-análisis) |
 | La reacción simple o de elección no predice el éxito en combate; los expertos anticipan. | Reacción con señales visuales, decisión "patea / no patees" y combinaciones; el test de reacción es secundario. | Revisión del informe |
 | El formato 6 s de patadas / 10 s de descanso mejoró patadas en 10 s (22 → 26) y fitness aeróbico. | Ráfagas 6/10 y rounds de saco en lugar de Tabata. | [Ouergui 2020](https://doi.org/10.3390/ijerph17124506) |
@@ -110,7 +110,7 @@ Resultado (estimación de la app, sin contar cambios de ejercicio):
 | Semanas ligeras (4, 8) | 28-31 | 31-33 | 26 | 27 | 9-11 |
 | Descarga (12) | 19 | 18 | 16 | 18 | 9-11 |
 
-Estiramiento semanal con 3 sesiones F (nivel máximo, por lado): aductores ≈13 min, isquios ≈13, flexores de cadera ≈7 (más el dojo).
+Estiramiento semanal con 3 sesiones F (nivel máximo, por lado): aductores ≈13 min, isquiotibiales ≈13, flexores de cadera ≈7 (más el dojo).
 
 ## 5. Progresión
 
@@ -150,12 +150,12 @@ Los números de los tests miden capacidades físicas; un grado se juzga por la t
 
 ## 8. Videos
 
-Los ejercicios del programa de flexibilidad tienen video. Los enlaces **no están en el código** (la app se publica en un sitio público): se cargan una vez desde Perfil → Videos con el archivo `kick-tracker-videos.json` y quedan solo en los datos del usuario.
+Los ejercicios del programa de flexibilidad tienen video. Los enlaces van **cifrados** en `videos.vault.js` (la app se publica en un sitio público): se desbloquean una sola vez con la clave en Perfil → Videos. Todos los ejercicios tienen además búsqueda en YouTube y la opción de guardar un video propio.
 
 ## 9. Seguridad
 
 - Dolor articular agudo: parar. Dolor muscular moderado: normal.
 - Pinchazo en la ingle al final del rango de flexión + rotación de cadera: parar y consultar (posible pinzamiento).
-- Nórdico y Copenhagen: empezar con poco volumen, provocan agujetas fuertes.
+- Nórdico y Copenhagen: empezar con poco volumen: los primeros días dejan los músculos muy adoloridos.
 - Saltos de caída: solo desde 20-30 cm y con buen aterrizaje; si el rebote se vuelve lento, parar.
 - Con lesión previa, consultar a un profesional.
