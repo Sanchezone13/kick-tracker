@@ -961,7 +961,7 @@ function videoButtons(ex, id) {
     own ? `<a class="btn small" href="${esc(own)}" target="_blank" rel="noopener">▶ Mi video</a>` : '',
     `<a class="btn small ghost-yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ytQuery(ex))}" target="_blank" rel="noopener">🔎 Buscar en YouTube</a>`,
   ].filter(Boolean);
-  const hint = ex.videos && ex.videos.length && !prog.length ? '<p class="small muted">Tiene video del programa de flexibilidad: cárgalos en Perfil → Videos.</p>' : '';
+  const hint = ex.videos && ex.videos.length && !prog.length ? '<p class="small muted">Tiene video del programa de flexibilidad: desbloquéalos con tu clave en Perfil → Videos.</p>' : '';
   const edit = id ? `<details class="vid-edit"><summary class="small">${own ? 'Cambiar mi video' : '＋ Agregar mi video'}</summary>
     <p class="small muted">Pega un enlace (YouTube, Drive, Instagram…) del video que te sirva para este ejercicio.</p>
     <input type="url" id="exv_${id}" inputmode="url" placeholder="https://…" value="${esc(own || '')}">
@@ -1041,7 +1041,12 @@ function viewProfile() {
   </div>
   <div class="card">
     <h3>Videos de ejercicios</h3>
-    <p class="muted small">${loaded} de ${keys.length} enlaces cargados. Los enlaces se guardan solo en tus datos: no se publican con la app.</p>
+    <p class="muted small">${loaded} de ${keys.length} enlaces cargados.</p>
+    ${loaded < keys.length && typeof VIDEO_VAULT !== 'undefined' ? `<div class="vault">
+      <p class="small"><b>Videos del programa de flexibilidad:</b> escribe tu clave una sola vez para desbloquearlos.</p>
+      <input type="password" id="vaultPass" autocomplete="current-password" placeholder="Clave">
+      <button class="btn primary block" data-action="vaultUnlock">🔓 Desbloquear videos</button>
+    </div>` : ''}
     ${safeUrl(state.videos.intro) ? `<p><a href="${esc(safeUrl(state.videos.intro))}" target="_blank" rel="noopener">▶ Introducción al programa</a></p>` : ''}
     <div class="btns">
       <label class="btn">Importar archivo de videos<input type="file" accept="application/json,.json" id="videoFile" hidden></label>
@@ -1072,6 +1077,18 @@ function viewProfile() {
     <h3>Sobre el plan</h3>
     <p class="small muted">Periodización de 12 semanas (Base → Potencia → Específica → Descarga) con semanas ligeras en la 4, la 8 y la 12. Es un plan informado por la evidencia (pliometría, fuerza, flexibilidad, prevención), no un programa validado: no existe ninguno para patadas. Si tienes una lesión, consulta a un profesional. Si sientes dolor articular agudo, o un pinchazo en la ingle al final del rango de la cadera, para.</p>
   </div>`;
+}
+// Desbloquea los enlaces cifrados (videos.vault.js) con la clave del usuario
+async function unlockVideos(pass) {
+  const V = VIDEO_VAULT, b = (s) => Uint8Array.from(atob(s), (ch) => ch.charCodeAt(0));
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(V.salt), iterations: V.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(V.iv) }, key, b(V.ct));   // clave incorrecta → error
+  const ids = JSON.parse(new TextDecoder().decode(plain));
+  let n = 0;
+  Object.keys(VIDEO_LABELS).forEach((k) => { if (/^[\w-]{20,60}$/.test(ids[k] || '')) { state.videos[k] = `https://drive.google.com/file/d/${ids[k]}/view?usp=sharing`; n++; } });
+  if (n) save();
+  return n;
 }
 function importVideos(text) {
   let obj;
@@ -1415,6 +1432,15 @@ document.addEventListener('click', (e) => {
     case 'videoClear':
       ask('¿Quitar los enlaces del programa de flexibilidad? Tus videos propios por ejercicio se mantienen.', 'Quitar').then((ok) => { if (ok) { Object.keys(state.videos).forEach((k) => { if (!k.startsWith('ex:')) delete state.videos[k]; }); save(); render(); } });
       break;
+    case 'vaultUnlock': {
+      const inp = document.getElementById('vaultPass'), pass = inp ? inp.value : '';
+      if (!pass) { toast('Escribe la clave'); break; }
+      if (!window.crypto || !crypto.subtle) { toast('Este navegador no permite desbloquearlos'); break; }
+      a.disabled = true; a.textContent = 'Desbloqueando…';
+      unlockVideos(pass).then((n) => { toast(`✅ ${n} videos desbloqueados`); render(); })
+        .catch(() => { toast('Clave incorrecta'); a.disabled = false; a.textContent = '🔓 Desbloquear videos'; });
+      break;
+    }
     case 'exVidSave': {
       const id = a.dataset.id, inp = document.getElementById('exv_' + id);
       const u = safeUrl(inp && inp.value.trim());
