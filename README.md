@@ -9,6 +9,7 @@ App web (PWA) de entrenamiento de pateo: patada a la cara (jodan) como parte del
 - **Videos para todos los ejercicios**: los del programa de flexibilidad, tu propio enlace por ejercicio y búsqueda directa en YouTube.
 - **Tú eliges los días** (mínimo 3) y los días de dojo; la app reparte las sesiones respetando el descanso entre sesiones de potencia y muestra el calendario de la semana.
 - **Sesiones** A (jodan), B (potencia), C (flexibilidad activa + prevención), D (kickboxing) y **F** (flexibilidad del programa de 12 semanas, recortado a la dosis útil).
+- **Bloque opcional Seiza y loto**: movilidad de empeine, rodilla y rotación de cadera para sentarte en seiza y en flor de loto.
 - **Reproductor guiado** con temporizadores, descansos, lados, pirámides, pitidos, pantalla encendida y videos por ejercicio.
 - **Progresión por ejercicio**: tras cada ejercicio, "Fácil / Bien / Al límite". Sube con 2 "Fácil" de las últimas 3; baja con 2 fallos seguidos. Al dominar el nivel 5 propone una variante más difícil.
 - **Carga semanal** (app + dojo) y cumplimiento de las últimas 4 semanas.

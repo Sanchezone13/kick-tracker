@@ -17,6 +17,7 @@ const PILLARS = {
   end:   { name: 'Resistencia específica', color: '#06b6d4' },
   prev:  { name: 'Prevención', color: '#84cc16' },
   cool:  { name: 'Vuelta a la calma', color: '#64748b' },
+  seiza: { name: 'Seiza y loto', color: '#14b8a6' },
 };
 
 const NEXT_DEFAULT = 'Sube la dificultad (más carga, más altura, menos apoyo o una variante más difícil) y vuelve al nivel 3.';
@@ -338,6 +339,35 @@ const EXERCISES = {
     levels: [[1,30],[2,30],[2,40],[2,45],[3,40]], videos: ['hipExt'],
     muscles: 'Psoas, recto femoral',
     how: 'Hincado sobre una rodilla, aprieta el glúteo de la pierna de atrás y lleva la pelvis hacia adelante. Mantén el tronco recto.' },
+
+  // ---------- Seiza y loto (bloque opcional de movilidad) ----------
+  // Rodilla, empeine y rotación externa de cadera. Bloque corto (~10-15 min): máx. 2 × 45 s por estiramiento.
+  y1: { name: 'Estiramiento de empeine (hincado)', pillar: 'seiza', unit: 's', perSide: false, rest: 15,
+    levels: [[1,30],[1,45],[2,30],[2,40],[2,45]],
+    muscles: 'Empeine, tobillo (punta), tibial anterior',
+    how: 'Hincado con los empeines apoyados en el piso y sentado sobre los talones. Apoya las manos atrás y levanta un poco las rodillas del piso hasta sentir el estiramiento en el empeine. Es lo que más limita el seiza.' },
+  y2: { name: 'Estiramiento de cuádriceps acostado de lado', pillar: 'seiza', unit: 's', perSide: true, rest: 10,
+    levels: [[1,30],[1,45],[2,30],[2,40],[2,45]],
+    muscles: 'Cuádriceps, rodilla (flexión completa)',
+    how: 'Acostado de lado, dobla la rodilla de arriba y toma el empeine con la mano. Lleva el talón hacia el glúteo sin arquear la espalda. Prepara la rodilla para doblarse por completo en seiza.' },
+  y3: { name: 'Seiza progresivo con cojín', pillar: 'seiza', unit: 's', perSide: false, rest: 0,
+    levels: [[1,60],[1,90],[1,120],[1,150],[1,180]],
+    muscles: 'Rodillas, empeines, cuádriceps',
+    next: 'Quita una capa al cojín (más delgado) y vuelve al nivel 3. La meta es seiza sin cojín.',
+    how: 'Siéntate en seiza con un cojín o una toalla doblada entre los glúteos y los talones. Espalda recta. Si molesta la rodilla, usa un cojín más grueso. Con las semanas, el cojín se hace más delgado.' },
+  y4: { name: 'Figura 4 acostado', pillar: 'seiza', unit: 's', perSide: true, rest: 10,
+    levels: [[1,30],[1,45],[2,30],[2,40],[2,45]],
+    muscles: 'Rotadores externos de cadera, glúteo',
+    next: 'Pasa a la paloma (ver la guía) y vuelve al nivel 3.',
+    how: 'Acostado boca arriba, cruza el tobillo sobre la rodilla contraria formando un 4 y jala el muslo de abajo hacia ti. Estira la rotación de cadera que necesita el loto, sin cargar la rodilla.' },
+  y5: { name: 'Mariposa', pillar: 'seiza', unit: 's', perSide: false, rest: 15,
+    levels: [[1,30],[1,45],[2,30],[2,40],[2,45]],
+    muscles: 'Aductores, rotadores externos de cadera',
+    how: 'Sentado, junta las plantas de los pies y acércalas a la cadera. Espalda recta, inclínate un poco al frente desde la cadera y deja que las rodillas bajen solas.' },
+  y6: { name: 'Medio loto asistido', pillar: 'seiza', unit: 's', perSide: true, rest: 10,
+    levels: [[1,30],[1,45],[2,30],[2,40],[2,45]],
+    muscles: 'Rotación externa de cadera, rodilla',
+    how: 'Sentado, sube un pie sobre el muslo contrario llevándolo con las dos manos desde el tobillo y la rodilla, sin forzar. La molestia va en la cadera, nunca en la rodilla: si duele la rodilla, regresa a la figura 4.' },
 };
 
 // Calentamiento de todas las sesiones A-D (~13-15 min): movilidad → dinámico → patadas progresivas
@@ -380,6 +410,9 @@ const TEMPLATES = {
     D: { name: 'Kickboxing ligero', main: ['k4','v2','k5'], cool: ['c1','c3'] },
   },
 };
+
+// Bloque opcional "Seiza y loto": 2-3 veces por semana, después del dojo o de una sesión
+const SEIZA_SESSION = { key: 'Y', name: 'Seiza y loto', main: ['y1','y2','y4','y5','y6','y3'] };
 
 // Sesiones F: el programa de flexibilidad del PDF, recortado a la dosis útil (~3-4 min por grupo y sesión).
 // Rotan en orden. Cada una lleva un estiramiento de aductores para llegar a ~10 min/semana.

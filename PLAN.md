@@ -112,6 +112,12 @@ Resultado (estimación de la app, sin contar cambios de ejercicio):
 
 Estiramiento semanal con 3 sesiones F (nivel máximo, por lado): aductores ≈13 min, isquiotibiales ≈13, flexores de cadera ≈7 (más el dojo).
 
+### Bloque opcional: Seiza y loto (Y)
+
+El plan de pateo trabaja aductores, isquiotibiales y flexores, pero casi no el empeine, la flexión completa de rodilla ni la rotación externa de cadera, que es lo que piden el seiza y la flor de loto. El bloque Y (≈9-17 min, 2-3 veces por semana, después del dojo o de una sesión) cubre eso: estiramiento de empeine, cuádriceps, figura 4 → paloma, mariposa, medio loto asistido y seiza progresivo con cojín (el cojín se adelgaza con las semanas). No cuenta en el cumplimiento del plan.
+
+Seguridad: la molestia va en la cadera, nunca en la rodilla. El loto completo depende en parte de la forma de la cadera de cada persona; si la rodilla duele, se vuelve a la figura 4.
+
 ## 5. Progresión
 
 - Cada ejercicio tiene **5 niveles** de dosis. Nivel inicial según la evaluación o la experiencia.

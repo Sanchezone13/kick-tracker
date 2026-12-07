@@ -1,6 +1,6 @@
 // Service worker: funciona sin conexión (cache-first con actualización en segundo plano)
 // Sube el número de versión en cada despliegue para forzar la actualización
-const CACHE = 'kicktracker-v8';
+const CACHE = 'kicktracker-v9';
 const ASSETS = ['./', 'index.html', 'styles.css', 'data.js', 'guides.js', 'videos.vault.js', 'app.js', 'install.js', 'manifest.webmanifest', 'icon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {

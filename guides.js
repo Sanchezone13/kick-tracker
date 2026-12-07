@@ -825,6 +825,78 @@ const GUIDES = {
     errors: ['Arquear la espalda baja.'],
     feel: 'Estiramiento al frente de la cadera de la pierna de atrás.',
   },
+
+  // ---------- Seiza y loto ----------
+  y1: {
+    steps: [
+      'Hincado sobre un tapete, rodillas juntas y empeines apoyados en el piso (las plantas hacia arriba).',
+      'Siéntate sobre los talones. Si ya así sientes mucho estiramiento, quédate ahí.',
+      'Si no, apoya las manos en el piso detrás de ti y levanta un poco las rodillas del piso, inclinándote hacia atrás.',
+      'Detente al sentir el estiramiento en el empeine y el frente del tobillo. Respira y sostén.',
+    ],
+    errors: ['Dejar que los talones se abran hacia afuera: van juntos o un poco abiertos, en línea.', 'Levantar las rodillas de golpe.'],
+    feel: 'Estiramiento en el empeine y el frente del tobillo. Nunca dolor en la rodilla.',
+    easier: 'Pon una toalla enrollada bajo los tobillos.',
+  },
+  y2: {
+    steps: [
+      'Acostado de lado, con la cabeza apoyada en el brazo de abajo.',
+      'Dobla la rodilla de arriba y toma el empeine o el tobillo con la mano de arriba.',
+      'Lleva el talón hacia el glúteo. Las rodillas quedan juntas.',
+      'Aprieta un poco el glúteo y empuja la cadera ligeramente al frente para no arquear la espalda. Sostén y cambia de lado.',
+    ],
+    errors: ['Arquear la espalda baja.', 'Separar la rodilla hacia adelante.'],
+    feel: 'Estiramiento al frente del muslo.',
+    easier: 'Usa una banda o una toalla alrededor del pie si no lo alcanzas.',
+  },
+  y3: {
+    steps: [
+      'Hincado sobre un tapete, rodillas juntas y empeines en el piso, dedos gordos juntos o cruzados.',
+      'Pon un cojín firme o una toalla doblada entre los glúteos y los talones.',
+      'Siéntate con la espalda recta, manos sobre los muslos. Respira tranquilo.',
+      'Si sientes dolor en la rodilla, usa un cojín más grueso. Si se te duermen los pies, sal de la postura y descansa.',
+      'Para salir, apoya las manos, levántate a hincado y luego a pie.',
+      'Cada vez que te resulte fácil, quita una capa al cojín. La meta es seiza sin cojín.',
+    ],
+    errors: ['Aguantar dolor en la rodilla: esa no es la meta.', 'Abrir los talones y sentarte en el piso entre ellos (eso es otra postura y carga la rodilla de otra forma).'],
+    feel: 'Estiramiento en empeines y muslos. Las rodillas pueden sentir presión, pero no dolor.',
+    easier: 'Cojín más grueso, o un banco de meditación.',
+  },
+  y4: {
+    steps: [
+      'Acostado boca arriba, rodillas dobladas y pies en el piso.',
+      'Cruza el tobillo derecho sobre la rodilla izquierda, formando un "4". Flexiona el pie derecho (dedos hacia ti) para proteger la rodilla.',
+      'Pasa las manos detrás del muslo izquierdo y jálalo hacia el pecho hasta sentir el estiramiento en el glúteo derecho.',
+      'Sostén y cambia de lado.',
+      'Cuando ya te quede fácil, pasa a la paloma: en cuatro puntos, lleva una rodilla al frente con la espinilla cruzada bajo el cuerpo y estira la otra pierna atrás, con la cadera bajando hacia el piso.',
+    ],
+    errors: ['Dejar el pie relajado (la rodilla se tuerce).', 'Levantar la cabeza y los hombros del piso.'],
+    feel: 'Estiramiento en el glúteo y el costado de la cadera de la pierna cruzada, no en la rodilla.',
+    easier: 'No jales el muslo: solo cruza el tobillo y empuja suave la rodilla hacia afuera.',
+  },
+  y5: {
+    steps: [
+      'Sentado en el piso, junta las plantas de los pies y deja caer las rodillas a los lados.',
+      'Toma los pies con las manos y acércalos a la cadera hasta donde sea cómodo.',
+      'Siéntate derecho, y luego inclínate un poco al frente desde la cadera, con la espalda larga.',
+      'No empujes las rodillas con las manos ni con los codos: deja que bajen solas.',
+    ],
+    errors: ['Redondear la espalda.', 'Rebotar con las rodillas como "mariposa aleteando".'],
+    feel: 'Estiramiento en la ingle y la parte de adentro de los muslos.',
+    easier: 'Siéntate sobre un cojín o aleja los pies de la cadera.',
+  },
+  y6: {
+    steps: [
+      'Sentado con las piernas cruzadas de forma normal, sobre un cojín.',
+      'Toma un pie con una mano por el tobillo y la rodilla con la otra.',
+      'Lleva el pie suavemente sobre el muslo contrario, cerca de la cadera, girando la pierna desde la cadera (no desde la rodilla).',
+      'El pie queda flexionado (sin dejarlo caer). Sostén y cambia de lado.',
+      'Solo intenta el loto completo cuando el medio loto te quede cómodo de los dos lados.',
+    ],
+    errors: ['Jalar el pie con la rodilla torcida: es la lesión típica del loto.', 'Forzar cuando la rodilla queda muy levantada: falta rotación de cadera, vuelve a la figura 4.'],
+    feel: 'Estiramiento en la cadera y el glúteo. Si sientes dolor o pinchazo en la rodilla, sal de inmediato.',
+    easier: 'Deja el pie sobre la espinilla contraria en lugar del muslo.',
+  },
 };
 
 // Glosario para quien empieza
@@ -861,5 +933,7 @@ const GLOSSARY = [
   ['Pliometría', 'Saltos y rebotes rápidos que entrenan la potencia: el músculo se estira y se contrae al instante, como un resorte.'],
   ['PNF', 'Estiramiento en el que contraes el músculo estirado unos segundos, lo relajas y aprovechas para estirar un poco más.'],
   ['RPE', 'Qué tan duro se sintió, del 1 (nada) al 10 (máximo esfuerzo posible).'],
+  ['Seiza', 'Sentado sobre los talones con las rodillas dobladas y los empeines en el piso. Es la postura formal del dojo.'],
+  ['Flor de loto', 'Sentado con las piernas cruzadas y cada pie sobre el muslo contrario. Medio loto: solo un pie sobre el muslo.'],
   ['Calentar', 'Preparar el cuerpo con movimiento suave y progresivo antes de esforzarte. Nunca patees fuerte ni alto en frío.'],
 ];

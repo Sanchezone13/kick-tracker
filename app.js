@@ -357,7 +357,7 @@ function adherence() {
   let done = 0;
   for (let o = 1; o <= n; o++) {
     const [a, b] = weekRange(o);
-    done += Math.min(perWeek, state.history.filter((h) => h.date >= a && h.date < b && h.key && h.key !== 'custom').length);
+    done += Math.min(perWeek, state.history.filter((h) => h.date >= a && h.date < b && h.key && h.key !== 'custom' && h.key !== 'Y').length);
   }
   return Math.round((done / (perWeek * n)) * 100);
 }
@@ -422,7 +422,7 @@ function doseText(id, level) {
   const amt = d.unit === 'pyr' ? `pirámide 1→${d.amt}→1` : `${d.amt}${d.unit === 's' ? ' s' : ''}`;
   return `${d.sets} × ${amt}${d.perSide ? ' por lado' : ''}`;
 }
-const NO_RATING = ['warm', 'mob', 'cool', 'pflex'];
+const NO_RATING = ['warm', 'mob', 'cool', 'pflex', 'seiza'];
 const needsRating = (id) => !NO_RATING.includes(EXERCISES[id].pillar);
 const PERF_PILLARS = ['pow', 'spd', 'kb', 'end'];
 
@@ -613,6 +613,20 @@ function viewToday() {
     </div>
     <div class="sc-right"><button class="btn ${flexDone < flexDays ? 'primary' : ''}" data-action="startFlex">Empezar</button></div>
   </div>` : ''}
+
+  ${(() => {
+    const ids = SEIZA_SESSION.main;
+    const n = state.history.filter((h) => h.date >= weekStart && h.key === 'Y').length;
+    return `<h3 class="section">Opcional · Seiza y loto · ${n}/2-3 esta semana</h3>
+  <div class="card session-card ${n >= 2 ? 'done' : ''}">
+    <div class="sc-left"><span class="badge y">Y</span></div>
+    <div class="sc-mid">
+      <strong>${esc(SEIZA_SESSION.name)}</strong>
+      <div class="muted small">${ids.length} ejercicios · ~${estimateMinutes(ids)} min · después del dojo o de una sesión. Si duele la rodilla, para.</div>
+    </div>
+    <div class="sc-right"><button class="btn" data-action="startSeiza">Empezar</button></div>
+  </div>`;
+  })()}
 
   <h3 class="section">Dojo y entrenamiento externo</h3>
   <form class="card" id="externalForm">
@@ -1408,6 +1422,7 @@ document.addEventListener('click', (e) => {
     case 'goReactionTest': go('reaction'); break;
     case 'start': { const ss = sessionFor(a.dataset.key); buildSession(a.dataset.key, ss.name, ss.exercises); break; }
     case 'startFlex': { const f = nextFlex(); buildSession(f.key, f.name, f.exercises); break; }
+    case 'startSeiza': buildSession(SEIZA_SESSION.key, SEIZA_SESSION.name, SEIZA_SESSION.main.slice()); break;
     case 'startCustom': { const c = state.custom.find((x) => x.id === a.dataset.id); if (c) buildSession('custom', c.name, c.exercises); break; }
     case 'forceLight': state.lightWeek = programWeek().weekStart; save(); toast('Semana ligera activada'); render(); break;
     case 'delExternal': state.external = state.external.filter((x) => x.id !== a.dataset.id); save(); render(); break;
